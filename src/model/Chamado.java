@@ -34,6 +34,7 @@ public class Chamado {
     public Prioridade getPrioridade() {
         return prioridade;
     }
+    public Status getStatus(){return status;}
     public void setStatus(Status status){
         this.status = status;
     }
