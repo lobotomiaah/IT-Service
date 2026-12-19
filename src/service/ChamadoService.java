@@ -1,10 +1,10 @@
 package service;
-
+import dao.ChamadoDao;
 import database.Database;
 import model.Chamado;
 import model.Prioridade;
+import java.util.List;
 import java.util.Scanner;
-
 public class ChamadoService {
 
     public static void chamadoCriado() {
@@ -32,10 +32,16 @@ public class ChamadoService {
 
         Chamado novoChamado = new Chamado(0, nome, titulo, descricao, prioridade);
 
-        if (Database.registrarChamado(novoChamado)) {
+        if (ChamadoDao.registrarChamado(novoChamado)) {
             System.out.println("Chamado registrado no banco com sucesso para " + nome + ": " + titulo);
         } else {
             System.out.println("Falha ao registrar o chamado no banco de dados.");
+        }
+    }
+    public static void exibirChamados(){
+        List<Chamado> chamadolistona = ChamadoDao.listarChamados();
+        for(Chamado  chamadolistado: chamadolistona){
+            System.out.println(chamadolistado);
         }
     }
 }
