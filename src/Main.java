@@ -1,3 +1,4 @@
+import dao.ChamadoDao;
 import model.Chamado;
 import service.ChamadoService;
 import database.Database;
@@ -10,6 +11,7 @@ public class Main {
         public static void main(String[] args){
             try {
                 Database.inicializador();
+                ChamadoDao.listarChamados();
             }catch (SQLException e){
                 System.out.println("Erro ao conectar ao banco"+ e.getMessage());
                 return;
@@ -40,7 +42,10 @@ public class Main {
                         System.out.println("-> Abrindo chamado...");
                         ChamadoService.chamadoCriado();
                     }
-                    case 2 -> System.out.println("-> Listando chamado...");
+                    case 2 -> {
+                        System.out.println("-> Listando chamado...");
+                        ChamadoService.exibirChamados();
+                    }
                     case 3 -> System.out.println("-> Buscando chamado por id...");
                     case 4 -> System.out.println("-> Alterando status do chamado...");
                     case 5 -> System.out.println("-> Encerrando chamado....");

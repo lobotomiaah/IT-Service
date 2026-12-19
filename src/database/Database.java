@@ -32,21 +32,6 @@ public class Database {
                )""");
          }
          }
-    public static boolean registrarChamado(Chamado chamado) {
-        String sql = "INSERT INTO chamados(nome,titulo,descricao,prioridade,status) VALUES (?,?,?,?,?)";
-        try (Connection connection = connectar();
-             PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, chamado.getNomeSolicitante());
-            stmt.setString(2, chamado.getTitulo());
-            stmt.setString(3, chamado.getDescricao());
-            stmt.setString(4, chamado.getPrioridade().name());
-            stmt.setString(5, chamado.getStatus().name());
-            return stmt.executeUpdate() > 0;
-        }catch (SQLException e){
-            System.out.println("Erro ao registrar chamado: "+ e.getMessage());
-            return false;
-        }
-    }
 
     public static void inicializador() throws SQLException {
         try {
